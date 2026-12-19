@@ -65,7 +65,18 @@ async function apiRequestForm<T>(
   return response.json()
 }
 
-async function apiRequestDelete(endpoint: string, token?: string) {
+function apiRequestDelete(
+  endpoint: string,
+  token?: string,
+): Promise<void>
+function apiRequestDelete<T>(
+  endpoint: string,
+  token?: string,
+): Promise<T | null>
+async function apiRequestDelete<T = void>(
+  endpoint: string,
+  token?: string,
+): Promise<T | null | void> {
   const res = await fetch(`${BASE_URL}${endpoint}`, {
     method: 'DELETE',
     headers: {
@@ -82,7 +93,7 @@ async function apiRequestDelete(endpoint: string, token?: string) {
     return null
   }
 
-  return res.json()
+  return (await res.json()) as T
 }
 
 export const apiClient = {
@@ -94,7 +105,7 @@ export const apiClient = {
     apiRequest<T>(url, { method: 'PUT', body: JSON.stringify(body) }, token),
   patch: <T>(url: string, body: unknown, token?: string) =>
     apiRequest<T>(url, { method: 'PATCH', body: JSON.stringify(body) }, token),
-  delete: (url: string, token?: string) => apiRequestDelete(url, token),
+  delete: apiRequestDelete,
   getBlob: (url: string, token?: string) => apiRequestBlob(url, token),
   postForm: <T>(url: string, body: FormData, token?: string) =>
     apiRequestForm<T>(url, body, token),

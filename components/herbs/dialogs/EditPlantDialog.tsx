@@ -43,7 +43,10 @@ interface EditPlantDialogProps {
   plant: Plant | null
   open: boolean
   onOpenChange: (open: boolean) => void
-  onSubmit: (id: string, data: EditPlantFormOutput) => Promise<Plant>
+  onSubmit: (
+    id: string,
+    data: EditPlantFormOutput,
+  ) => Promise<Pick<Plant, 'name'>>
   isLoading?: boolean
 }
 

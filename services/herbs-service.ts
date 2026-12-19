@@ -78,14 +78,21 @@ export const herbService = {
   async update(
     id: string,
     data: Partial<CreateHerbFormValues>,
-  ): Promise<Plant> {
+  ): Promise<Pick<Plant, 'name'>> {
     const token = await getToken()
-    return apiClient.patch<Plant>(`/herbs/${id}`, data, token)
+    return apiClient.patch<Pick<Plant, 'name'>>(`/herbs/${id}`, data, token)
   },
 
-  async delete(id: string): Promise<void> {
+  async delete(id: string): Promise<Pick<Plant, 'name'>> {
     const token = await getToken()
-    return apiClient.delete(`/herbs/${id}`, token)
+    const deletedHerb = await apiClient.delete<Pick<Plant, 'name'>>(
+      `/herbs/${id}`,
+      token,
+    )
+    if (!deletedHerb) {
+      throw new Error('La API no devolvió el nombre de la planta eliminada.')
+    }
+    return deletedHerb
   },
 
   async addSymptom(herbId: string, data: AddSymptomFormValues): Promise<void> {

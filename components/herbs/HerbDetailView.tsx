@@ -1,14 +1,23 @@
 'use client'
+import { useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import { useFavorites } from '@/hooks/useFavorites'
 import { ArrowLeft, Heart, Info } from 'lucide-react'
 import { Plant } from './interfaces'
 import { TreatmentCategoryBadges } from './TreatmentCategoryBadges'
+import { toast } from 'sonner'
 
 export function HerbDetailView({ plantDetails }: { plantDetails: Plant }) {
   const router = useRouter()
   const { toggleFavorite, isFavorite } = useFavorites()
   const favorite = isFavorite(plantDetails.herb_id)
+
+  useEffect(() => {
+    toast.success('Planta consultada', {
+      description: plantDetails.name,
+    })
+  }, [plantDetails.herb_id, plantDetails.name])
+
   return (
     <div className='max-w-4xl mx-auto bg-white/90 backdrop-blur-lg rounded-[2.5rem] shadow-2xl border border-white/50 overflow-y-auto no-scrollbar overflow-x-hidden animate-in zoom-in-95 duration-300'>
       <div className='relative h-72 md:h-96 w-full'>

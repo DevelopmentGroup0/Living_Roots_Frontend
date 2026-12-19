@@ -38,8 +38,11 @@ import { TreatmentCategoryBadges } from './TreatmentCategoryBadges'
 interface PlantTableProps {
   herbs: Plant[]
   onCreate: (data: CreateHerbFormValues) => Promise<Plant>
-  onEdit: (id: string, data: EditPlantFormInput) => Promise<Plant>
-  onDelete: (id: string) => Promise<void>
+  onEdit: (
+    id: string,
+    data: EditPlantFormInput,
+  ) => Promise<Pick<Plant, 'name'>>
+  onDelete: (id: string) => Promise<Pick<Plant, 'name'>>
   onAddSymptom: (herbId: string, data: AddSymptomFormValues) => Promise<void>
   onEditSymptom: (
     herbId: string,

@@ -3,6 +3,7 @@ import { herbService, UpdateTreatmentPayload } from '@/services/herbs-service'
 import { QUERY_KEYS } from '@/constants/query-keys'
 import type { CreateHerbFormValues } from '@/schemas/herbs.schema'
 import type { AddSymptomFormValues } from '@/schemas/symptom.schema'
+import { toast } from 'sonner'
 
 export function useHerbMutations() {
   const queryClient = useQueryClient()
@@ -27,12 +28,22 @@ export function useHerbMutations() {
       id: string
       data: Partial<CreateHerbFormValues>
     }) => herbService.update(id, data),
-    onSuccess: invalidateHerbs,
+    onSuccess: async (updatedHerb) => {
+      await invalidateHerbs()
+      toast.success('Planta actualizada', {
+        description: updatedHerb.name,
+      })
+    },
   })
 
   const remove = useMutation({
     mutationFn: (id: string) => herbService.delete(id),
-    onSuccess: invalidateHerbs,
+    onSuccess: async (deletedHerb) => {
+      await invalidateHerbs()
+      toast.success('Planta eliminada', {
+        description: deletedHerb.name,
+      })
+    },
   })
 
   const addSymptom = useMutation({

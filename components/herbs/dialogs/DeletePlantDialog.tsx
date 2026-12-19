@@ -18,7 +18,7 @@ interface DeletePlantDialogProps {
   plant: Plant | null
   open: boolean
   onOpenChange: (open: boolean) => void
-  onConfirm: (id: string) => Promise<void>
+  onConfirm: (id: string) => Promise<Pick<Plant, 'name'>>
   isLoading?: boolean
 }
 
